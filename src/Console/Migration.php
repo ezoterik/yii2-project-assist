@@ -32,6 +32,12 @@ abstract class Migration extends \yii\db\Migration
         return parent::boolean()->unsigned()->notNull()->defaultValue('0');
     }
 
+    public function varbinary(int $length): ColumnSchemaBuilder
+    {
+        // В MySQL стандартный метод binary() создает BLOB.
+        return $this->getDb()->getSchema()->createColumnSchemaBuilder('VARBINARY', $length);
+    }
+
     public function unixTimestamp(): ColumnSchemaBuilder
     {
         return $this->integer()->unsigned();
