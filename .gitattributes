@@ -35,3 +35,14 @@
 # https://about.gitlab.com/2015/02/10/gitlab-reduced-merge-conflicts-by-90-percent-with-changelog-placeholders/
 /CHANGELOG.md		merge=union
 
+
+# Local development tooling
+/.dockerignore       export-ignore
+/.idea               export-ignore
+/Makefile            export-ignore
+/docker              export-ignore
+/docker-compose.yml  export-ignore
+/phpcs.xml           export-ignore
+/psalm.xml           export-ignore
+/rector.php          export-ignore
+/tools               export-ignore

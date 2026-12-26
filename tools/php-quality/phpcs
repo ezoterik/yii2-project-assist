@@ -1,0 +1,18 @@
+#!/bin/sh
+
+PHPCS_BINARY=vendor/bin/phpcs
+if [ ! -x "$PHPCS_BINARY" ]; then
+    echo "PHP_CodeSniffer is not installed; run make install-php82 first." >&2
+    exit 2
+fi
+
+"$PHPCS_BINARY" "$@"
+COMMAND_STATUS=$?
+
+# PHPCS 4: нарушения стиля 1/2/3, ошибки запуска 16/64.
+# Исполнитель QA получает общий контракт: успех 0, нарушение 1, ошибка инструмента 2.
+case "$COMMAND_STATUS" in
+    0) exit 0 ;;
+    1|2|3) exit 1 ;;
+    *) echo "PHP_CodeSniffer failed with tool status $COMMAND_STATUS." >&2; exit 2 ;;
+esac

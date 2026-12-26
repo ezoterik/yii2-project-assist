@@ -1,17 +1,20 @@
 <?xml version="1.0"?>
 <psalm
         errorLevel="8"
+        phpVersion="8.2"
+        ensureOverrideAttribute="false"
+        autoloader="vendor/yiisoft/yii2/Yii.php"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xmlns="https://getpsalm.org/schema/config"
         xsi:schemaLocation="https://getpsalm.org/schema/config vendor/vimeo/psalm/config.xsd"
 >
     <projectFiles>
         <directory name="src"/>
+        <directory name="tests"/>
         <ignoreFiles>
             <directory name="src/Console/views"/>
+            <!-- Yii injects the view variables and optionally loads yii2-debug at runtime. -->
+            <file name="src/views/errorHandler/callStackItem.php"/>
         </ignoreFiles>
     </projectFiles>
-    <issueHandlers>
-        <UndefinedConstant errorLevel="suppress"/>
-    </issueHandlers>
 </psalm>

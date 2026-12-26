@@ -1,0 +1,11 @@
+.git
+.idea
+.vscode
+vendor
+composer.lock
+var
+.phpunit*
+/auth.json
+/.env
+/.env.local
+/.env.*.local

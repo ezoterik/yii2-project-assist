@@ -1,0 +1,16 @@
+#!/bin/sh
+
+if [ ! -x vendor/bin/psalm ]; then
+    echo "Psalm is not installed; run make install-php82 first." >&2
+    exit 2
+fi
+
+vendor/bin/psalm --threads=1
+COMMAND_STATUS=$?
+
+# Psalm 7 возвращает 2 для найденных проблем, а исполнитель QA ожидает 1.
+case "$COMMAND_STATUS" in
+    0) exit 0 ;;
+    2) exit 1 ;;
+    *) echo "Psalm failed with tool status $COMMAND_STATUS." >&2; exit 2 ;;
+esac

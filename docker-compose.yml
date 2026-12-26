@@ -1,0 +1,75 @@
+name: yii2-project-assist
+
+x-php-service: &php-service
+  working_dir: /work
+  init: true
+  user: "${UID:-1000}:${GID:-1000}"
+  environment:
+    # В /work нет .git, поэтому Composer не может определить версию из текущей ветки.
+    COMPOSER_ROOT_VERSION: "${COMPOSER_ROOT_VERSION:-dev-master}"
+
+services:
+  php82:
+    <<: *php-service
+    image: ${COMPOSE_PROJECT_NAME:-yii2-project-assist}-php82
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      args:
+        PHP_VERSION: "8.2"
+    volumes:
+      - .:/src:ro
+      - work-php82:/work
+      - composer-cache:/tmp/composer-cache
+  php84:
+    <<: *php-service
+    image: ${COMPOSE_PROJECT_NAME:-yii2-project-assist}-php84
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      args:
+        PHP_VERSION: "8.4"
+    volumes:
+      - .:/src:ro
+      - work-php84:/work
+      - composer-cache:/tmp/composer-cache
+  php85:
+    <<: *php-service
+    image: ${COMPOSE_PROJECT_NAME:-yii2-project-assist}-php85
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      args:
+        PHP_VERSION: "8.5"
+    volumes:
+      - .:/src:ro
+      - work-php85:/work
+      - composer-cache:/tmp/composer-cache
+  php86:
+    <<: *php-service
+    image: ${COMPOSE_PROJECT_NAME:-yii2-project-assist}-php86
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      args:
+        PHP_VERSION: "8.6"
+    volumes:
+      - .:/src:ro
+      - work-php86:/work
+      - composer-cache:/tmp/composer-cache
+
+  php86-compat:
+    <<: *php-service
+    image: ${COMPOSE_PROJECT_NAME:-yii2-project-assist}-php86
+    volumes:
+      - .:/src:ro
+      - work-php85:/dependencies:ro
+    tmpfs:
+      - /work:mode=1777
+
+volumes:
+  work-php82:
+  work-php84:
+  work-php85:
+  work-php86:
+  composer-cache:

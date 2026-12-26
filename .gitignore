@@ -26,3 +26,13 @@ phpunit.phar
 /phpunit.xml
 # phpunit cache
 .phpunit.result.cache
+
+# Local QA and PHPUnit state
+/var/
+/.phpunit.cache/
+
+# Local credentials and environment files
+/auth.json
+/.env
+/.env.local
+/.env.*.local

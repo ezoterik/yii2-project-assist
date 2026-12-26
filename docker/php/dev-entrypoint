@@ -1,0 +1,41 @@
+#!/bin/sh
+set -eu
+
+SOURCE_DIR="${SOURCE_DIR:-/src}"
+WORK_DIR="${WORK_DIR:-/work}"
+
+mkdir -p "$WORK_DIR"
+
+# composer.lock и vendor принадлежат только текущей PHP-версии в /work.
+rsync -rlt --links --delete --no-owner --no-group --no-perms --omit-dir-times \
+    --exclude /.git \
+    --exclude /.idea \
+    --exclude /.vscode \
+    --exclude /auth.json \
+    --exclude /.env \
+    --exclude /.env.local \
+    --exclude '/.env.*.local' \
+    --exclude /.phpunit.result.cache \
+    --exclude /.phpunit.cache \
+    --exclude /composer.lock \
+    --exclude /vendor \
+    --exclude /var \
+    "$SOURCE_DIR"/ "$WORK_DIR"/
+
+cd "$WORK_DIR"
+
+if [ "${QA_DOCKER_DIAGNOSTIC:-}" != 1 ]; then
+    exec "$@"
+fi
+
+# Код 1 из контейнера отличаем от кода 1 при сбое запуска Docker.
+if "$@"; then
+    exit 0
+else
+    COMMAND_STATUS=$?
+fi
+
+case "$COMMAND_STATUS" in
+    1) exit 42 ;;
+    *) exit "$COMMAND_STATUS" ;;
+esac
